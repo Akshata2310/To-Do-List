@@ -3,22 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimal Todo App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="description" content="A polished and modern to-do list app built with HTML, CSS, and JavaScript.">
+    <title>Focus Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main class="app-card">
-        <header>
-        <h1>Minimal Todo App</h1>
+        <header class="app-header">
+            <div class="brand-badge">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+                <h1>Focus Planner</h1>
+                <p>Organize your day with calm, clear focus.</p>
+            </div>
         </header>
-        <div class="input-group">
-            <input type="text" id="todo-input" placeholder="What needs to be done?">
-            <button id="add-btn">Add</button>
+
+        <form class="input-group" id="todo-form">
+            <input type="text" id="todo-input" placeholder="Add a new task..." maxlength="120" autocomplete="off">
+            <button id="add-btn" type="submit">Add</button>
+        </form>
+
+        <div class="task-toolbar">
+            <span id="task-count">0 tasks</span>
+            <button id="clear-completed" class="ghost-btn" type="button">Clear completed</button>
         </div>
-        <section id="todo-list"></section>
+
+        <section id="todo-list" class="todo-list" aria-live="polite"></section>
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
